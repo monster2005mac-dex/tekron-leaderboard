@@ -7,6 +7,7 @@ import { LeaderboardTable } from "@/components/tekron/LeaderboardTable";
 import { PixelGuideWidget } from "@/components/tekron/PixelGuideWidget";
 import { TekronCard3D } from "@/components/tekron/TekronCard3D";
 import { TekronCoreScene3D } from "@/components/tekron/TekronCoreScene3D";
+import { MinecraftWorld3D } from "@/components/tekron/MinecraftWorld3D";
 import { GameHudShell } from "@/components/tekron/GameHudShell";
 import { formatPrimaryMetric, sortLeaderboard } from "@/lib/tekron/ranking";
 import { EVENT_LABELS, EVENT_SLUGS, type EventSlug } from "@/lib/tekron/types";
@@ -62,24 +63,28 @@ export default function MasterLeaderboardHome() {
         </>
       }
     >
-      {/* Full-Viewport Game Hero */}
-      <section className="min-h-[calc(100vh-140px)] flex flex-col items-center justify-center px-4 py-10 text-center">
-        <div className="tk-brand-pill rounded-full px-5 py-1.5 mb-5 flex items-center gap-3 text-[10px] sm:text-xs font-display font-bold tracking-[0.14em] text-violet-50">
-          <span>NEWTON SCHOOL OF TECHNOLOGY</span>
-          <span className="text-purple-400 font-black">X</span>
+      {/* Full-Viewport Minecraft 3D Voxel Hero */}
+      <section className="relative min-h-[calc(100vh-140px)] flex flex-col items-center justify-center px-4 py-10 text-center overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-85 pointer-events-none">
+          <MinecraftWorld3D biome="trophy" accentHex="#facc15" fullscreen />
+        </div>
+        <div className="relative z-10 flex flex-col items-center">
+        <div className="tk-brand-pill px-5 py-1.5 mb-5 flex items-center gap-3 text-[10px] sm:text-xs font-pixel text-slate-100">
+          <span>NST</span>
+          <span className="text-lime-400">×</span>
           <span>ADYPU</span>
+          <span className="text-amber-300 hidden sm:inline">• VOXEL EDITION</span>
         </div>
 
         <h1 className="font-pixel text-4xl sm:text-6xl lg:text-7xl tracking-wide leading-tight tk-title-3d">
-          <span className="text-[#f5f2ff]">TEKRON</span>{" "}
-          <span className="text-[#8b5cf6]">3.0</span>
+          TEKRON <span className="text-lime-400">3.0</span>
         </h1>
 
-        <div className="font-terminal mt-4 text-sm sm:text-lg tracking-[0.24em] text-violet-100">
+        <div className="font-terminal mt-4 text-sm sm:text-lg tracking-[0.2em] text-amber-300 drop-shadow-[2px_2px_0_#000]">
           &gt; NEWTON SCHOOL OF TECHNOLOGY &lt;
         </div>
 
-        <div className="mt-6 inline-flex items-center gap-2 sm:gap-3 rounded-lg border-2 border-purple-500/70 bg-[#0d0a24]/88 px-4 py-3 shadow-[0_0_28px_rgba(123,63,228,0.5)]">
+        <div className="mt-6 inline-flex items-center gap-2 sm:gap-3 mc-panel px-4 py-3">
           {[
             { v: "05", l: "ARENAS" },
             { v: "08", l: "NODES" },
@@ -123,6 +128,7 @@ export default function MasterLeaderboardHome() {
               </Link>
             </div>
           </div>
+        </div>
         </div>
       </section>
 
