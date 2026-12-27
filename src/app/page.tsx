@@ -5,6 +5,7 @@ import { useLiveLeaderboard } from "@/hooks/useLiveLeaderboard";
 import { ConnectionPill } from "@/components/tekron/ConnectionPill";
 import { LeaderboardTable } from "@/components/tekron/LeaderboardTable";
 import { CyberHero3D } from "@/components/tekron/CyberHero3D";
+import { TekronWorld3D } from "@/components/tekron/TekronWorld3D";
 import { EVENT_LABELS, EVENT_SLUGS } from "@/lib/tekron/types";
 
 export default function MasterLeaderboardHome() {
@@ -16,12 +17,8 @@ export default function MasterLeaderboardHome() {
       className="relative min-h-screen text-slate-100"
       style={{ "--tk-accent": "#7be8ff", "--tk-accent-glow": "rgba(123,232,255,0.3)" } as React.CSSProperties}
     >
-      {/* Full-bleed atmospheric backdrop */}
-      <div className="tf-hero-backdrop">
-        <img src="/hero-bg.jpg" alt="Tekron 3.0 Arena" className="tf-hero-img" />
-        <div className="tf-hero-vignette" />
-        <div className="tf-ambient-orb" style={{ top: "16%", left: "32%" }} />
-      </div>
+      {/* Full-bleed interactive Three.js 3D Tekron World */}
+      <TekronWorld3D accentHex="#7be8ff" secondaryHex="#f59e0b" />
 
       {/* Top chamfered HUD navigation bar */}
       <header className="relative z-20 flex items-start justify-between px-4 sm:px-8 pt-0">
