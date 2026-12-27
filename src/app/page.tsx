@@ -5,6 +5,8 @@ import { useLiveLeaderboard } from "@/hooks/useLiveLeaderboard";
 import { ConnectionPill } from "@/components/tekron/ConnectionPill";
 import { LeaderboardTable } from "@/components/tekron/LeaderboardTable";
 import { PixelGuideWidget } from "@/components/tekron/PixelGuideWidget";
+import { TekronCard3D } from "@/components/tekron/TekronCard3D";
+import { TekronCoreScene3D } from "@/components/tekron/TekronCoreScene3D";
 import { formatPrimaryMetric, sortLeaderboard } from "@/lib/tekron/ranking";
 import { EVENT_LABELS, EVENT_SLUGS, type EventSlug } from "@/lib/tekron/types";
 
@@ -50,7 +52,7 @@ export default function MasterLeaderboardHome() {
 
       {/* Full-Viewport Replica Hero */}
       <section className="relative z-10 min-h-[calc(100vh-80px)] flex flex-col items-center justify-center px-4 py-8 text-center">
-        <h1 className="font-pixel text-4xl sm:text-6xl lg:text-7xl tracking-wide leading-tight drop-shadow-[0_6px_0_#1e1040]">
+        <h1 className="font-pixel text-4xl sm:text-6xl lg:text-7xl tracking-wide leading-tight tk-title-3d">
           <span className="text-[#f5f2ff]">TEKRON</span>{" "}
           <span className="text-[#8b5cf6]">3.0</span>
         </h1>
@@ -74,18 +76,28 @@ export default function MasterLeaderboardHome() {
           ))}
         </div>
 
-        <p className="mt-6 max-w-2xl font-terminal text-xs sm:text-sm text-violet-100/85 leading-relaxed">
-          {announcements[0] ??
-            "Tekron is a premier tech fest that celebrates innovation, creativity, and problem-solving. Watch live scores stream from all 5 competition arenas in real time."}
-        </p>
-
-        <div className="mt-7">
-          <a
-            href="#map"
-            className="tk-explore-btn inline-block rounded px-10 py-3.5 font-pixel text-xs sm:text-sm uppercase tracking-widest"
-          >
-            EXPLORE
-          </a>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-5 gap-5 max-w-4xl w-full items-center tk-perspective">
+          <div className="md:col-span-2 hidden md:block">
+            <TekronCoreScene3D
+              kind="trophy"
+              accentHex="#facc15"
+              label="CHAMPIONSHIP.3D"
+              sublabel="DRAG TO ORBIT"
+              height={190}
+            />
+          </div>
+          <div className="md:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-4">
+            <p className="font-terminal text-xs sm:text-sm text-violet-100/85 leading-relaxed">
+              {announcements[0] ??
+                "Tekron is a premier tech fest that celebrates innovation, creativity, and problem-solving. Watch live scores stream from all 5 competition arenas in real time."}
+            </p>
+            <a
+              href="#map"
+              className="tk-explore-btn inline-block rounded px-10 py-3.5 font-pixel text-xs sm:text-sm uppercase tracking-widest"
+            >
+              EXPLORE
+            </a>
+          </div>
         </div>
 
         <div className="mt-10 font-terminal text-[11px] tracking-[0.2em] text-violet-200/75">
@@ -109,7 +121,7 @@ export default function MasterLeaderboardHome() {
           <div className="cyber-divider max-w-xs mx-auto mt-3" />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 tk-perspective">
           {MAP_TILES.map((tile) => {
             const leader = tile.slug
               ? sortLeaderboard(
@@ -118,33 +130,39 @@ export default function MasterLeaderboardHome() {
                 ).ranked[0]
               : undefined;
             return (
-              <Link
+              <TekronCard3D
                 key={tile.label}
-                href={tile.href}
-                className="cyber-card p-4 flex flex-col items-center text-center gap-2 tk-float"
+                intensity={12}
+                glowColor={`${tile.color}44`}
                 style={{ borderColor: `${tile.color}88` }}
+                className="p-0"
               >
-                <div
-                  className="w-12 h-12 rounded-lg flex items-center justify-center text-xl border-2"
-                  style={{
-                    borderColor: tile.color,
-                    backgroundColor: `${tile.color}22`,
-                    boxShadow: `0 0 18px ${tile.color}44`,
-                  }}
+                <Link
+                  href={tile.href}
+                  className="p-4 flex flex-col items-center text-center gap-2 block"
                 >
-                  {tile.icon}
-                </div>
-                <div className="font-pixel text-[9px] sm:text-[10px] text-white leading-snug">
-                  {tile.label}
-                </div>
-                {tile.slug ? (
-                  <div className="font-terminal text-[10px] text-amber-300 truncate w-full">
-                    {leader ? `${leader.team_name} • ${formatPrimaryMetric(leader)}` : "AWAITING_RUN"}
+                  <div
+                    className="w-12 h-12 rounded-lg flex items-center justify-center text-xl border-2"
+                    style={{
+                      borderColor: tile.color,
+                      backgroundColor: `${tile.color}22`,
+                      boxShadow: `0 0 18px ${tile.color}44`,
+                    }}
+                  >
+                    {tile.icon}
                   </div>
-                ) : (
-                  <div className="font-terminal text-[10px] text-cyan-300">OPEN →</div>
-                )}
-              </Link>
+                  <div className="font-pixel text-[9px] sm:text-[10px] text-white leading-snug">
+                    {tile.label}
+                  </div>
+                  {tile.slug ? (
+                    <div className="font-terminal text-[10px] text-amber-300 truncate w-full">
+                      {leader ? `${leader.team_name} • ${formatPrimaryMetric(leader)}` : "AWAITING_RUN"}
+                    </div>
+                  ) : (
+                    <div className="font-terminal text-[10px] text-cyan-300">OPEN →</div>
+                  )}
+                </Link>
+              </TekronCard3D>
             );
           })}
         </div>
